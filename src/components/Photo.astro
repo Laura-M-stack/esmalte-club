@@ -1,10 +1,9 @@
 ---
 import type { Photo } from '../data/site';
-import { unsplashSrcset, unsplashUrl } from '../lib/unsplash';
 
 interface Props {
   photo: Photo;
-  /** CSS aspect ratio, e.g. "4:5". */
+  /** Proporción, por ejemplo "4:5". Tiene que existir en public/fotos para esa foto. */
   ratio: string;
   sizes: string;
   widths?: number[];
@@ -15,12 +14,15 @@ interface Props {
 const { photo, ratio, sizes, widths = [400, 640, 900, 1200], eager = false, class: className } = Astro.props;
 const [rw, rh] = ratio.split(':').map(Number);
 const fallbackWidth = widths[Math.min(1, widths.length - 1)];
+// Las fotos están en el repo (public/fotos), recortadas y en WebP: no dependen de un servicio externo.
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const url = (w: number) => `${base}fotos/${photo.file}-${rw}x${rh}-${w}.webp`;
 ---
 
 <img
   class={className}
-  src={unsplashUrl(photo.src, fallbackWidth, ratio)}
-  srcset={unsplashSrcset(photo.src, widths, ratio)}
+  src={url(fallbackWidth)}
+  srcset={widths.map((w) => `${url(w)} ${w}w`).join(', ')}
   sizes={sizes}
   alt={photo.alt}
   width={fallbackWidth}

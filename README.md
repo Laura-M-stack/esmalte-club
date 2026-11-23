@@ -15,7 +15,7 @@ Landing de demostración para un nail bar ficticio, con estética **neobrutalist
 - Reserva por WhatsApp con mensaje armado
 - Contenido centralizado en `src/data/site.ts`: adaptarlo a un cliente real es editar un solo archivo
 - **Casi cero JavaScript**: solo el menú móvil, como mejora progresiva (sin JS el menú queda visible)
-- Imágenes servidas por el CDN de Unsplash en el tamaño justo para cada pantalla (`srcset`), con dimensiones explícitas para evitar saltos de layout
+- Fotos guardadas en el repo (`public/fotos`, WebP recortado a cada proporción y en varios anchos con `srcset`), con dimensiones explícitas para evitar saltos de layout. No dependen de un servicio externo para verse
 - Accesibilidad: contraste AA, foco visible, enlace para saltar al contenido, `prefers-reduced-motion`
 
 ## Stack

@@ -61,8 +61,8 @@ export const MENU: PriceGroup[] = [
 ];
 
 export type Photo = {
-  /** Unsplash base URL (no query); sizes are requested with imgix params. */
-  src: string;
+  /** Nombre base del archivo en public/fotos (las fotos de Unsplash están guardadas en el repo). */
+  file: string;
   alt: string;
   author: string;
   authorUrl: string;
@@ -73,35 +73,35 @@ const utm = '?utm_source=esmalte-club&utm_medium=referral';
 
 export const PHOTOS = {
   hero: {
-    src: 'https://images.unsplash.com/photo-1604902396830-aca29e19b067',
+    file: 'hero',
     alt: 'Mano con uñas pintadas de rosa sobre un fondo rosa',
     author: 'Kartik Gada',
     authorUrl: `https://unsplash.com/@kartikgada${utm}`,
     photoUrl: `https://unsplash.com/photos/-4iMX-4MIZ8${utm}`,
   },
   matte: {
-    src: 'https://images.unsplash.com/photo-1772322586649-fc11154e76b9',
+    file: 'matte',
     alt: 'Uñas cortas cuadradas en rosa mate',
     author: 'Margarita Yutsaytis',
     authorUrl: `https://unsplash.com/@marsnails${utm}`,
     photoUrl: `https://unsplash.com/photos/Sk-cBSR_BkM${utm}`,
   },
   working: {
-    src: 'https://images.unsplash.com/photo-1792679430537-e839a310e071',
+    file: 'working',
     alt: 'Manicurista con guantes rosas aplicando esmalte en gel',
     author: 'Stefan Vibes',
     authorUrl: `https://unsplash.com/@eusuntvibes${utm}`,
     photoUrl: `https://unsplash.com/photos/Fr_hnLyqWrk${utm}`,
   },
   bottles: {
-    src: 'https://images.unsplash.com/photo-1619607146034-5a05296c8f9a',
+    file: 'bottles',
     alt: 'Estantes dorados con frascos de esmalte de muchos colores',
     author: 'H&CO',
     authorUrl: `https://unsplash.com/@hngstrm${utm}`,
     photoUrl: `https://unsplash.com/photos/OpjlRo-31SI${utm}`,
   },
   french: {
-    src: 'https://images.unsplash.com/photo-1772322586785-3a34772cbc61',
+    file: 'french',
     alt: 'Uñas almendradas francesas con puntas marmoladas violeta y negro',
     author: 'Margarita Yutsaytis',
     authorUrl: `https://unsplash.com/@marsnails${utm}`,
